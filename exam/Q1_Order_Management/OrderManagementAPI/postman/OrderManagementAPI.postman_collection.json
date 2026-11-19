@@ -1,0 +1,92 @@
+{
+  "info": {
+    "name": "Order Management API",
+    "_postman_id": "2d7ac31b-4a13-4f58-a12d-2c8c2f3b7a91",
+    "description": "Postman requests for the Spring Boot Order Management REST API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get all orders",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/orders"
+      }
+    },
+    {
+      "name": "Get order by ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/orders/101"
+      }
+    },
+    {
+      "name": "Create order",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"orderId\": 104,\n  \"customerName\": \"Neha\",\n  \"productName\": \"Headphones\",\n  \"quantity\": 4,\n  \"unitPrice\": 1200.0,\n  \"status\": \"Pending\"\n}"
+        },
+        "url": "{{baseUrl}}/api/orders"
+      }
+    },
+    {
+      "name": "Update order",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerName\": \"Neha Sharma\",\n  \"productName\": \"Headphones\",\n  \"quantity\": 5,\n  \"unitPrice\": 1200.0,\n  \"status\": \"Shipped\"\n}"
+        },
+        "url": "{{baseUrl}}/api/orders/104"
+      }
+    },
+    {
+      "name": "Filter Pending (quantity > 2)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/orders/filter/Pending"
+      }
+    },
+    {
+      "name": "Total order value",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/orders/summary/total"
+      }
+    },
+    {
+      "name": "Delete Cancelled order (example ID 103)",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/orders/103"
+      }
+    },
+    {
+      "name": "Delete non-Cancelled order (should be blocked)",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/orders/101"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ]
+}
