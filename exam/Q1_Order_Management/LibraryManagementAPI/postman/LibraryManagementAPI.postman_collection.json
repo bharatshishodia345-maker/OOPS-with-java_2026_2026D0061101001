@@ -1,0 +1,78 @@
+{
+  "info": {
+    "name": "Library Management REST API",
+    "_postman_id": "5adf1042-02c4-4b2c-8c3e-52e02bbf10d3",
+    "description": "Postman requests for the Spring Boot Library Management API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1 - Add Book (POST)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 1,\n  \"title\": \"Java Programming\",\n  \"author\": \"Herbert Schildt\",\n  \"category\": \"Programming\",\n  \"availableCopies\": 5\n}"
+        },
+        "url": "{{baseUrl}}/api/books"
+      }
+    },
+    {
+      "name": "2 - Get All Books (GET)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/books"
+      }
+    },
+    {
+      "name": "3 - Get Book By ID (GET)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/books/1"
+      }
+    },
+    {
+      "name": "4 - Update Book (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Core Java\",\n  \"author\": \"Cay Horstmann\",\n  \"category\": \"Programming\",\n  \"availableCopies\": 8\n}"
+        },
+        "url": "{{baseUrl}}/api/books/1"
+      }
+    },
+    {
+      "name": "5 - Delete Book (DELETE)",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/books/1"
+      }
+    },
+    {
+      "name": "6 - Get Missing Book (404 test)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/books/999"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ]
+}
